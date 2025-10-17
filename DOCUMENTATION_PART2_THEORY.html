@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Task Planner - Documentation Part 2 (Theory)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #fff;
+        }
+        
+        @media print {
+            body { margin: 0; }
+            .page-break { page-break-after: always; }
+        }
+        
+        .content-page {
+            padding: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            color: #667eea;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        h2 {
+            font-size: 2em;
+            color: #764ba2;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+        
+        h3 {
+            font-size: 1.5em;
+            color: #555;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+            line-height: 1.8;
+        }
+        
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+            line-height: 1.8;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        tr:hover {
+            background: #f9f9f9;
+        }
+        
+        .info-box {
+            background: #e7f3ff;
+            border-left: 5px solid #2196F3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .success-box {
+            background: #e8f5e9;
+            border-left: 5px solid #4caf50;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .feature-card {
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .feature-card h4 {
+            color: #667eea;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        
+        .page-footer {
+            text-align: center;
+            padding: 20px;
+            color: #999;
+            font-size: 0.9em;
+            margin-top: 40px;
+            border-top: 1px solid #eee;
+        }
+        
+        .page-break {
+            page-break-after: always;
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="content-page">
+    <h1>3. Technology Stack</h1>
+    
+    <h2>3.1 Frontend Technologies</h2>
+    
+    <p>
+        The frontend of the Smart Task Planner is built using modern web technologies that ensure 
+        a responsive, fast, and maintainable user interface. The choice of technologies was driven 
+        by the need for type safety, component reusability, and excellent developer experience.
+    </p>
+    
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h4>⚛️ React 18.2.0</h4>
+            <p><strong>Purpose:</strong> Component-based UI library for building interactive interfaces</p>
+            <p><strong>Why Selected:</strong> React provides a virtual DOM for optimal performance, has a massive 
+            ecosystem of libraries and tools, and offers excellent TypeScript support. Its component-based 
+            architecture allows us to build reusable UI elements that can be composed together to create 
+            complex interfaces.</p>
+            <p><strong>In Our Project:</strong> All user interface components including the dashboard, goals page, 
+            tasks page, forms, and navigation are built using React. The library handles state management and 
+            efficiently updates only the parts of the UI that change.</p>
+        </div>
+        
+        <div class="feature-card">
+            <h4>🔷 TypeScript 5.0.2</h4>
+            <p><strong>Purpose:</strong> Static type checking for JavaScript</p>
+            <p><strong>Why Selected:</strong> TypeScript catches errors during development rather than at runtime, 
+            provides better IDE autocomplete and refactoring tools, and makes code self-documenting through type 
+            definitions. This reduces bugs and improves code quality significantly.</p>
+            <p><strong>In Our Project:</strong> All frontend code is written in TypeScript with clear interfaces 
+            defined for Goals, Tasks, API responses, and component props. This ensures data consistency and helps 
+            prevent common JavaScript errors.</p>
+        </div>
+        
+        <div class="feature-card">
+            <h4>🎨 Material-UI 5.14.15</h4>
+            <p><strong>Purpose:</strong> React component library implementing Google's Material Design</p>
+            <p><strong>Why Selected:</strong> Material-UI provides pre-built, professionally designed components 
+            that are responsive, accessible, and customizable. This saved significant development time and ensured 
+            a consistent, modern look throughout the application.</p>
+            <p><strong>In Our Project:</strong> Used for all UI elements including buttons, forms, cards, dialogs, 
+            checkboxes, dropdown selects, date pickers, and layout components. The checkbox component is particularly 
+            critical for our task completion feature.</p>
+        </div>
+        
+        <div class="feature-card">
+            <h4>🚀 Vite 4.4.5</h4>
+            <p><strong>Purpose:</strong> Next-generation frontend build tool and development server</p>
+            <p><strong>Why Selected:</strong> Vite offers lightning-fast Hot Module Replacement (HMR), meaning 
+            changes appear in the browser instantly without full page reloads. It also produces optimized production 
+            builds that are smaller and load faster than traditional bundlers like Webpack.</p>
+            <p><strong>In Our Project:</strong> Runs the development server on port 3000 with instant updates when 
+            code changes. Handles TypeScript compilation, JSX transformation, and asset optimization automatically.</p>
+        </div>
+    </div>
+    
+    <h3>3.1.1 Frontend Dependencies</h3>
+    <p>
+        The frontend relies on several key dependencies installed via npm. The main dependencies include React and 
+        React DOM for the core framework, Material-UI and its icons library for the user interface, and Emotion 
+        libraries for CSS-in-JS styling. Development dependencies include TypeScript for type checking, Vite 
+        plugins for React integration, and type definitions for React components.
+    </p>
+    
+    <h2>3.2 Backend Technologies</h2>
+    
+    <p>
+        The backend is designed as a RESTful API using Python-based frameworks known for their performance, 
+        ease of development, and excellent documentation. The technology choices prioritize developer productivity 
+        while maintaining high performance for API operations.
+    </p>
+    
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h4>⚡ FastAPI 0.104.1</h4>
+            <p><strong>Purpose:</strong> Modern, high-performance web framework for building APIs</p>
+            <p><strong>Why Selected:</strong> FastAPI automatically generates interactive API documentation (Swagger UI), 
+            supports asynchronous operations for better performance, validates request and response data automatically 
+            using Pydantic, and is one of the fastest Python frameworks available.</p>
+            <p><strong>In Our Project:</strong> Handles all API endpoints for goals and tasks, manages CORS configuration 
+            to allow frontend access, validates incoming data, and generates automatic documentation viewable at the 
+            /docs endpoint.</p>
+        </div>
+        
+        <div class="feature-card">
+            <h4>🐍 Python 3.13</h4>
+            <p><strong>Purpose:</strong> Backend programming language</p>
+            <p><strong>Why Selected:</strong> Python offers clean, readable syntax that makes code easy to understand 
+            and maintain. It has extensive libraries for database operations, data processing, and AI/ML. The language 
+            is particularly strong for rapid development and prototyping.</p>
+            <p><strong>In Our Project:</strong> All backend logic including database operations, progress calculations, 
+            AI recommendation engine, and API endpoint handlers are written in Python.</p>
+        </div>
+        
+        <div class="feature-card">
+            <h4>🌐 Uvicorn 0.24.0</h4>
+            <p><strong>Purpose:</strong> ASGI server for running Python web applications</p>
+            <p><strong>Why Selected:</strong> Uvicorn is a lightning-fast ASGI server that supports asynchronous 
+            operations, provides automatic hot reload during development, and handles concurrent requests efficiently. 
+            It's the recommended server for running FastAPI applications.</p>
+            <p><strong>In Our Project:</strong> Serves the FastAPI application on port 8002, automatically reloads 
+            when code changes during development, and handles all HTTP requests from the frontend.</p>
+        </div>
+        
+        <div class="feature-card">
+            <h4>💾 SQLite 3</h4>
+            <p><strong>Purpose:</strong> Lightweight, file-based relational database</p>
+            <p><strong>Why Selected:</strong> SQLite requires zero configuration, stores all data in a single file, 
+            supports full SQL capabilities including foreign keys and transactions, and is perfect for single-user 
+            applications. It's built into Python, requiring no separate installation.</p>
+            <p><strong>In Our Project:</strong> Stores all goals and tasks in the smart_planner.db file, maintains 
+            relationships between tables through foreign keys, and handles all CRUD (Create, Read, Update, Delete) 
+            operations.</p>
+        </div>
+    </div>
+    
+    <h3>3.2.1 Backend Dependencies</h3>
+    <p>
+        The backend requires minimal dependencies, making it lightweight and easy to deploy. FastAPI provides the 
+        web framework, Uvicorn serves as the application server, and Pydantic (installed with FastAPI) handles data 
+        validation. SQLite3 is built into Python, eliminating the need for external database installation.
+    </p>
+    
+    <h2>3.3 Development Tools</h2>
+    
+    <table>
+        <tr>
+            <th>Tool</th>
+            <th>Purpose</th>
+            <th>Usage in Project</th>
+        </tr>
+        <tr>
+            <td><strong>VS Code</strong></td>
+            <td>Integrated Development Environment</td>
+            <td>Code editing with TypeScript/Python extensions, integrated terminal for running servers, 
+            debugging capabilities, and git integration</td>
+        </tr>
+        <tr>
+            <td><strong>PowerShell</strong></td>
+            <td>Command-line interface</td>
+            <td>Running backend and frontend servers, executing Python scripts, installing dependencies 
+            with pip and npm</td>
+        </tr>
+        <tr>
+            <td><strong>npm</strong></td>
+            <td>Node Package Manager</td>
+            <td>Installing frontend dependencies like React, TypeScript, and Material-UI, running the 
+            Vite development server</td>
+        </tr>
+        <tr>
+            <td><strong>pip</strong></td>
+            <td>Python Package Manager</td>
+            <td>Installing backend dependencies like FastAPI and Uvicorn, managing Python libraries</td>
+        </tr>
+        <tr>
+            <td><strong>Git</strong></td>
+            <td>Version Control System</td>
+            <td>Tracking code changes, managing different versions, and collaboration capabilities</td>
+        </tr>
+    </table>
+</div>
+
+<div class="page-break"></div>
+
+<div class="content-page">
+    <h1>4. Backend Implementation</h1>
+    
+    <h2>4.1 API Structure and Design</h2>
+    
+    <p>
+        The backend follows RESTful API principles, organizing endpoints around resources (goals and tasks) and 
+        using standard HTTP methods (GET, POST, PUT, DELETE) for different operations. This design makes the API 
+        intuitive and easy to understand for frontend developers.
+    </p>
+    
+    <h3>4.1.1 API Endpoint Organization</h3>
+    <p>
+        All API endpoints are prefixed with "/api" to clearly distinguish them from other routes. The endpoints 
+        are organized into two main resource groups: goals and tasks. Each resource supports standard CRUD operations 
+        through appropriate HTTP methods.
+    </p>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>HTTP Method</th>
+                <th>Endpoint Pattern</th>
+                <th>Purpose</th>
+                <th>Example Usage</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>GET</strong></td>
+                <td>/api/goals</td>
+                <td>Retrieve all goals from database</td>
+                <td>Load goals list on dashboard</td>
+            </tr>
+            <tr>
+                <td><strong>POST</strong></td>
+                <td>/api/goals</td>
+                <td>Create a new goal</td>
+                <td>User submits "Create Goal" form</td>
+            </tr>
+            <tr>
+                <td><strong>GET</strong></td>
+                <td>/api/goals/{id}</td>
+                <td>Retrieve single goal by ID</td>
+                <td>View detailed goal information</td>
+            </tr>
+            <tr>
+                <td><strong>PUT</strong></td>
+                <td>/api/goals/{id}</td>
+                <td>Update existing goal</td>
+                <td>Edit goal title or due date</td>
+            </tr>
+            <tr>
+                <td><strong>DELETE</strong></td>
+                <td>/api/goals/{id}</td>
+                <td>Delete goal and its tasks</td>
+                <td>Remove completed goal</td>
+            </tr>
+            <tr>
+                <td><strong>GET</strong></td>
+                <td>/api/tasks</td>
+                <td>Retrieve all tasks</td>
+                <td>Display tasks page</td>
+            </tr>
+            <tr>
+                <td><strong>POST</strong></td>
+                <td>/api/tasks</td>
+                <td>Create new task</td>
+                <td>Add task to goal</td>
+            </tr>
+            <tr>
+                <td><strong>PUT</strong></td>
+                <td>/api/tasks/{id}</td>
+                <td>Update task (triggers progress calc)</td>
+                <td>Mark task as completed</td>
+            </tr>
+            <tr>
+                <td><strong>DELETE</strong></td>
+                <td>/api/tasks/{id}</td>
+                <td>Delete specific task</td>
+                <td>Remove unnecessary task</td>
+            </tr>
+            <tr>
+                <td><strong>POST</strong></td>
+                <td>/api/goals/{id}/ai-stream</td>
+                <td>Stream AI recommendations</td>
+                <td>Get context-aware tips</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <h2>4.2 Core Backend Components</h2>
+    
+    <h3>4.2.1 FastAPI Application Initialization</h3>
+    <p>
+        The backend application starts by importing necessary libraries including FastAPI for the web framework, 
+        CORS middleware for handling cross-origin requests, SQLite for database operations, and various Python 
+        standard libraries for UUID generation, datetime handling, and JSON processing. The FastAPI application 
+        is created with metadata including title, description, and version number that appears in the documentation.
+    </p>
+    
+    <h3>4.2.2 CORS Configuration</h3>
+    <p>
+        Cross-Origin Resource Sharing (CORS) is configured to allow the frontend (running on different ports) to 
+        communicate with the backend API. The configuration specifies allowed origins including localhost ports 
+        3000, 3001, 3002, and 5173 (for Vite). It permits all HTTP methods and headers, and enables credentials 
+        for cookie-based authentication if needed in the future.
+    </p>
+    
+    <div class="info-box">
+        <strong>Why CORS Matters:</strong> Without CORS configuration, web browsers block requests from the 
+        frontend to the backend because they run on different ports (3000 vs 8002). CORS tells the browser 
+        "it's okay for these origins to access this API," enabling the frontend and backend to work together.
+    </div>
+    
+    <h3>4.2.3 Data Validation with Pydantic</h3>
+    <p>
+        Pydantic models define the structure and validation rules for data entering and leaving the API. These 
+        models serve multiple purposes: they validate incoming request data automatically, provide clear 
+        documentation in the Swagger UI, enable IDE autocomplete for developers, and ensure type safety throughout 
+        the application.
+    </p>
+    
+    <p>
+        <strong>GoalCreate Model:</strong> Defines the fields required when creating a new goal - title (required), 
+        description (optional), category, priority, and due date. FastAPI automatically validates that all required 
+        fields are present and converts data types as needed.
+    </p>
+    
+    <p>
+        <strong>Goal Model:</strong> Extends GoalCreate with additional fields that are set by the system - unique 
+        ID, progress percentage (defaults to 0), status (defaults to "active"), AI recommendations array, and 
+        timestamp fields for tracking when the goal was created and last updated.
+    </p>
+    
+    <p>
+        <strong>TaskCreate Model:</strong> Specifies what data is needed to create a task - title, description, 
+        goal_id (for linking to a parent goal), priority, due date, and category. The goal_id field is particularly 
+        important as it enables the automatic progress tracking feature.
+    </p>
+    
+    <p>
+        <strong>Task Model:</strong> Adds system-generated fields to TaskCreate including unique ID, status 
+        (defaults to "todo"), AI suggestions, and creation/update timestamps.
+    </p>
+    
+    <div class="success-box">
+        <strong>Pydantic Benefits:</strong> These models eliminate the need for manual validation code. If a 
+        request is missing required fields or has incorrect data types, FastAPI automatically returns a detailed 
+        error message to the client. This saves development time and prevents bugs.
+    </div>
+    
+    <h2>4.3 Database Initialization</h2>
+    
+    <h3>4.3.1 Database Setup</h3>
+    <p>
+        When the application starts, it executes an initialization function that creates the necessary database 
+        tables if they don't already exist. This ensures the database is ready to store data on first run without 
+        requiring manual setup.
+    </p>
+    
+    <h3>4.3.2 Goals Table Structure</h3>
+    <p>
+        The goals table is created with eleven columns to store all information about a goal. The id column serves 
+        as the primary key using UUID format for globally unique identifiers. The title and category are marked 
+        as required (NOT NULL) to ensure every goal has basic information. The progress column stores a decimal 
+        number between 0 and 100 representing completion percentage. The ai_recommendations column stores a JSON 
+        array of recommendation strings. Creation and update timestamps track when goals are added and modified.
+    </p>
+    
+    <h3>4.3.3 Tasks Table with Foreign Key</h3>
+    <p>
+        The tasks table includes a critical goal_id column that references the id in the goals table. This creates 
+        a relationship where each task can belong to one goal. The foreign key constraint includes CASCADE DELETE, 
+        meaning if a goal is deleted, all its associated tasks are automatically removed. This maintains database 
+        integrity and prevents orphaned tasks. The status column defaults to "todo" for newly created tasks.
+    </p>
+    
+    <h2>4.4 Progress Calculation - The Key Innovation</h2>
+    
+    <p>
+        The automatic progress calculation is the most important feature of the Smart Task Planner. It eliminates 
+        the need for users to manually update progress percentages, which is time-consuming and error-prone.
+    </p>
+    
+    <h3>4.4.1 How Progress Calculation Works</h3>
+    <p>
+        When a task's status is updated (typically when a user checks the completion checkbox), the system 
+        automatically recalculates the progress for the goal that task belongs to. The calculation function first 
+        queries the database to count the total number of tasks associated with the goal. Then it counts how many 
+        of those tasks have a status of "completed". The progress percentage is calculated using the formula: 
+        (completed tasks divided by total tasks) multiplied by 100.
+    </p>
+    
+    <h3>4.4.2 Handling Edge Cases</h3>
+    <p>
+        If a goal has no tasks yet, the progress is set to 0% to avoid division by zero errors. When all tasks 
+        are completed, progress naturally reaches 100%. If a user unchecks a previously completed task, the 
+        progress automatically decreases to reflect the change. This ensures the progress bar always accurately 
+        represents the current state.
+    </p>
+    
+    <h3>4.4.3 Automatic Trigger Mechanism</h3>
+    <p>
+        The progress calculation is triggered automatically whenever the PUT endpoint for tasks is called. When 
+        updating a task, the backend first changes the task status in the database, then retrieves the goal_id 
+        from that task, and finally calls the progress calculation function with that goal_id. This happens 
+        transparently without any additional action required from the frontend or user.
+    </p>
+    
+    <div class="success-box">
+        <strong>Real-World Example:</strong> A goal "Health and Fitness" has 5 tasks. Initially, 0 tasks are 
+        completed, so progress is 0%. User checks the checkbox for "Morning run 5km" - progress automatically 
+        updates to 20% (1÷5×100). User checks "Drink water" - progress jumps to 40% (2÷5×100). User later 
+        unchecks "Morning run" - progress drops back to 20% (1÷5×100). All calculations happen instantly in 
+        the background.
+    </div>
+    
+    <h2>4.5 API Documentation</h2>
+    
+    <p>
+        FastAPI automatically generates interactive API documentation available at two endpoints: /docs (Swagger UI) 
+        and /redoc (ReDoc style). These documentation pages allow developers to explore all available endpoints, 
+        see request/response examples, understand data models, and even test API calls directly from the browser.
+    </p>
+    
+    <p>
+        The Swagger UI shows all endpoints color-coded by HTTP method (blue for GET, green for POST, orange for PUT, 
+        red for DELETE). Clicking any endpoint expands it to show detailed information including parameters, request 
+        body schema, possible responses, and a "Try it out" button for testing. This documentation updates 
+        automatically whenever the code changes, ensuring it's always current.
+    </p>
+</div>
+
+<div class="page-footer">
+    Smart Task Planner Documentation • October 2025 • Pages 7-12
+</div>
+
+</body>
+</html>

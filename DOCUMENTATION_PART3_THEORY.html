@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Task Planner - Documentation Part 3 (Theory)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #fff;
+        }
+        
+        @media print {
+            body { margin: 0; }
+            .page-break { page-break-after: always; }
+        }
+        
+        .content-page {
+            padding: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            color: #667eea;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        h2 {
+            font-size: 2em;
+            color: #764ba2;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+        
+        h3 {
+            font-size: 1.5em;
+            color: #555;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        h4 {
+            font-size: 1.2em;
+            color: #667eea;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            text-align: justify;
+            line-height: 1.8;
+        }
+        
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+            line-height: 1.8;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        tr:hover {
+            background: #f9f9f9;
+        }
+        
+        .info-box {
+            background: #e7f3ff;
+            border-left: 5px solid #2196F3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .success-box {
+            background: #e8f5e9;
+            border-left: 5px solid #4caf50;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .feature-card {
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .feature-card h4 {
+            color: #667eea;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        
+        .page-footer {
+            text-align: center;
+            padding: 20px;
+            color: #999;
+            font-size: 0.9em;
+            margin-top: 40px;
+            border-top: 1px solid #eee;
+        }
+        
+        .page-break {
+            page-break-after: always;
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        
+        .flow-diagram {
+            background: #f9f9f9;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .flow-step {
+            background: white;
+            border: 2px solid #764ba2;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px auto;
+            max-width: 80%;
+            font-weight: bold;
+        }
+        
+        .arrow {
+            font-size: 2em;
+            color: #764ba2;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="content-page">
+    <h1>5. Frontend Implementation</h1>
+    
+    <h2>5.1 Application Architecture Overview</h2>
+    
+    <p>
+        The frontend follows a modern React architecture using functional components, hooks for state management, 
+        and TypeScript for type safety. The application is organized into a single-page application (SPA) with 
+        multiple views accessible through navigation tabs. All data is fetched from the backend API and displayed 
+        dynamically, creating a responsive user experience.
+    </p>
+    
+    <h3>5.1.1 Component Structure</h3>
+    <p>
+        The main application component serves as the container for the entire interface. It manages global state 
+        including the active tab selection, navigation between different views, and theme configuration. Material-UI's 
+        theming system provides consistent colors, spacing, and styling across all components. The application 
+        is divided into three main views: Dashboard, Goals, and Tasks, each rendered conditionally based on the 
+        selected tab.
+    </p>
+    
+    <h3>5.1.2 State Management Strategy</h3>
+    <p>
+        React hooks manage all application state. The useState hook tracks simple values like the currently selected 
+        tab and form input values. Custom hooks encapsulate complex logic like API calls, separating data fetching 
+        concerns from UI rendering. This separation makes components easier to test and maintain. State updates 
+        trigger automatic re-renders, ensuring the UI always reflects the current data.
+    </p>
+    
+    <h2>5.2 Custom Hooks for API Integration</h2>
+    
+    <h3>5.2.1 The useApiReal Custom Hook</h3>
+    <p>
+        A custom React hook named useApiReal encapsulates all API communication logic. This hook provides functions 
+        for fetching goals, creating goals, updating goals, deleting goals, fetching tasks, creating tasks, updating 
+        tasks, and deleting tasks. By centralizing API calls in one place, we avoid code duplication and make it 
+        easy to update the API logic across the entire application.
+    </p>
+    
+    <h3>5.2.2 How Custom Hooks Work</h3>
+    <p>
+        The custom hook defines the base API URL pointing to the backend server running on port 8002. It creates 
+        functions that use the browser's fetch API to make HTTP requests. Each function handles the complete 
+        request-response cycle: constructing the request with proper headers, sending it to the backend, receiving 
+        the response, parsing JSON data, and handling any errors. The hook returns an object containing all these 
+        functions, which components can destructure and use.
+    </p>
+    
+    <div class="info-box">
+        <strong>Why Custom Hooks?</strong> Custom hooks follow React's principle of "separation of concerns." 
+        Components focus on rendering UI, while hooks handle data fetching and business logic. This makes code 
+        more modular, testable, and reusable. Multiple components can use the same hook without duplicating code.
+    </div>
+    
+    <h3>5.2.3 Error Handling and User Feedback</h3>
+    <p>
+        Every API function includes error handling to manage network failures, server errors, or invalid responses. 
+        When an error occurs, the hook logs it to the browser console for debugging and returns an empty result 
+        or null. Components that call these functions can check for errors and display appropriate messages to users, 
+        such as "Failed to load goals" or "Could not save task."
+    </p>
+    
+    <h2>5.3 Dashboard View</h2>
+    
+    <h3>5.3.1 Dashboard Purpose and Layout</h3>
+    <p>
+        The Dashboard serves as the home screen, providing an overview of all goals with key information visible 
+        at a glance. It displays goals in a card-based layout using Material-UI's Grid system for responsive 
+        design. Each goal appears as a card showing its title, category, progress percentage, priority level, 
+        and status. The dashboard automatically refreshes when goals are added, updated, or deleted.
+    </p>
+    
+    <h3>5.3.2 Progress Visualization</h3>
+    <p>
+        Each goal card includes a visual progress bar component from Material-UI that fills from left to right 
+        based on the completion percentage. The progress bar color changes to indicate status: blue for in progress, 
+        green when approaching or reaching 100%. A percentage label displays the exact progress value next to the 
+        bar. This visual representation makes it easy to identify which goals need attention.
+    </p>
+    
+    <h3>5.3.3 Goal Cards with Interactive Elements</h3>
+    <p>
+        Goal cards are interactive components displaying multiple pieces of information in an organized layout. 
+        The card header shows the goal title and priority with colored chips (red for high, orange for medium, 
+        blue for low). The card body contains the description text and category badge. The card footer includes 
+        the progress bar and due date. Action buttons at the bottom allow editing or deleting the goal.
+    </p>
+    
+    <h2>5.4 Goals View</h2>
+    
+    <h3>5.4.1 Goal Creation Form</h3>
+    <p>
+        The Goals view features a comprehensive form for creating new goals. The form includes input fields for 
+        title (required text), description (optional multiline text), category selection (dropdown), priority 
+        selection (dropdown with high/medium/low options), and due date picker (calendar widget). Material-UI 
+        components provide built-in validation, showing error messages if required fields are empty. A submit 
+        button triggers form validation and API call.
+    </p>
+    
+    <h3>5.4.2 Form Validation Logic</h3>
+    <p>
+        Client-side validation runs before submitting data to the backend. The form checks that the title field 
+        is not empty, validates that the selected date is not in the past, and ensures a priority level is selected. 
+        If validation fails, error messages appear below the relevant fields in red text. If validation passes, 
+        the form data is formatted into JSON and sent to the backend API. Upon successful creation, the form 
+        clears and the goals list refreshes.
+    </p>
+    
+    <h3>5.4.3 Goal List Display</h3>
+    <p>
+        Below the creation form, all existing goals are displayed in a scrollable list. Each goal appears with 
+        full details and action buttons for editing or deleting. The Edit button opens a dialog with a pre-filled 
+        form allowing users to modify any field. The Delete button shows a confirmation dialog to prevent accidental 
+        deletions. After any edit or delete operation, the list automatically refreshes to show current data.
+    </p>
+    
+    <h2>5.5 Tasks View</h2>
+    
+    <h3>5.5.1 Task Creation Form with Goal Association</h3>
+    <p>
+        The Tasks view includes a form specifically designed for task creation. The most important field is the 
+        goal dropdown, which displays all available goals by title. This dropdown creates the critical link between 
+        tasks and their parent goals. When a user selects a goal from the dropdown, the task's goal_id field is 
+        set to that goal's ID, enabling automatic progress tracking. Other fields include task title, description, 
+        priority, due date, and category.
+    </p>
+    
+    <div class="success-box">
+        <strong>Key Feature Implementation:</strong> The goal dropdown was specifically added to solve the problem 
+        of task-goal association. Without this dropdown, tasks would be created without a goal_id, making automatic 
+        progress calculation impossible. The dropdown fetches all goals when the component loads and populates the 
+        select menu with goal titles as display text and goal IDs as values.
+    </div>
+    
+    <h3>5.5.2 Task List with Completion Checkbox</h3>
+    <p>
+        Tasks are displayed in a list format with each task showing its title, description, associated goal name, 
+        priority, and due date. The most critical UI element is the completion checkbox positioned prominently on 
+        each task row. This checkbox is bound to the task's status field: unchecked represents "todo" status, 
+        checked represents "completed" status. The checkbox provides immediate visual feedback with a checkmark 
+        animation when clicked.
+    </p>
+    
+    <h3>5.5.3 Checkbox Click Handler Implementation</h3>
+    <p>
+        When a user clicks the completion checkbox, an event handler function is triggered. This function first 
+        determines the new status based on the checkbox state: if checked, status becomes "completed", if unchecked, 
+        status becomes "todo". The function then calls the updateTask API function with the task ID and new status. 
+        The backend receives this request, updates the task in the database, and automatically recalculates the 
+        progress for the associated goal. The frontend then refreshes both the task list and goal list to display 
+        updated data.
+    </p>
+    
+    <div class="flow-diagram">
+        <h4>Task Completion Flow</h4>
+        <div class="flow-step">1. User clicks checkbox on task</div>
+        <div class="arrow">↓</div>
+        <div class="flow-step">2. Frontend determines new status (todo/completed)</div>
+        <div class="arrow">↓</div>
+        <div class="flow-step">3. Frontend calls PUT /api/tasks/{id} with new status</div>
+        <div class="arrow">↓</div>
+        <div class="flow-step">4. Backend updates task status in database</div>
+        <div class="arrow">↓</div>
+        <div class="flow-step">5. Backend retrieves goal_id from updated task</div>
+        <div class="arrow">↓</div>
+        <div class="flow-step">6. Backend counts total and completed tasks for that goal</div>
+        <div class="arrow">↓</div>
+        <div class="flow-step">7. Backend calculates progress % (completed/total × 100)</div>
+        <div class="arrow">↓</div>
+        <div class="flow-step">8. Backend updates goal's progress field in database</div>
+        <div class="arrow">↓</div>
+        <div class="flow-step">9. Frontend receives success response</div>
+        <div class="arrow">↓</div>
+        <div class="flow-step">10. Frontend refreshes task and goal lists</div>
+        <div class="arrow">↓</div>
+        <div class="flow-step">11. Progress bar updates automatically in dashboard</div>
+    </div>
+    
+    <h3>5.5.4 Real-Time Progress Updates</h3>
+    <p>
+        The beauty of this implementation is that progress updates happen automatically without requiring any manual 
+        input from the user. When the task list refreshes after a checkbox click, the updated progress percentage 
+        is fetched from the backend. If the user navigates to the Dashboard or Goals view, they immediately see 
+        the updated progress bars reflecting the newly completed or uncompleted task.
+    </p>
+    
+    <h2>5.6 Navigation and Routing</h2>
+    
+    <h3>5.6.1 Tab-Based Navigation</h3>
+    <p>
+        The application uses Material-UI's Tabs component to create a navigation bar at the top of the screen. 
+        Three tabs labeled "Dashboard", "Goals", and "Tasks" allow users to switch between views. Clicking a tab 
+        updates the application state, which triggers a conditional render showing the appropriate view component. 
+        The active tab is highlighted with an underline and different color to indicate the current view.
+    </p>
+    
+    <h3>5.6.2 Conditional Rendering Logic</h3>
+    <p>
+        React's conditional rendering pattern determines which view to display. A simple JavaScript expression 
+        checks the value of the activeTab state variable. If activeTab equals 0, the Dashboard component renders. 
+        If it equals 1, the Goals component renders. If it equals 2, the Tasks component renders. This approach 
+        keeps all views mounted in memory for fast switching, though only one is visible at a time.
+    </p>
+    
+    <h2>5.7 Data Flow Summary</h2>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>User Action</th>
+                <th>Frontend Processing</th>
+                <th>Backend Processing</th>
+                <th>Result</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Clicks "Create Goal" button</td>
+                <td>Validates form, calls createGoal API function</td>
+                <td>Receives POST request, inserts into database</td>
+                <td>Goal appears in dashboard and goals list</td>
+            </tr>
+            <tr>
+                <td>Selects goal from dropdown, creates task</td>
+                <td>Captures goal_id, calls createTask with goal_id</td>
+                <td>Inserts task with goal_id foreign key</td>
+                <td>Task appears in tasks list, linked to goal</td>
+            </tr>
+            <tr>
+                <td>Checks task completion checkbox</td>
+                <td>Calls updateTask with status="completed"</td>
+                <td>Updates task, calculates goal progress, updates goal</td>
+                <td>Checkbox shows checked, progress bar increases</td>
+            </tr>
+            <tr>
+                <td>Unchecks task completion checkbox</td>
+                <td>Calls updateTask with status="todo"</td>
+                <td>Updates task, recalculates goal progress, updates goal</td>
+                <td>Checkbox shows unchecked, progress bar decreases</td>
+            </tr>
+            <tr>
+                <td>Deletes a goal</td>
+                <td>Shows confirmation, calls deleteGoal</td>
+                <td>Deletes goal and cascades to delete all tasks</td>
+                <td>Goal and its tasks removed from all views</td>
+            </tr>
+            <tr>
+                <td>Edits a goal</td>
+                <td>Opens dialog with form, calls updateGoal</td>
+                <td>Updates goal fields in database</td>
+                <td>Updated information appears everywhere goal is shown</td>
+            </tr>
+        </tbody>
+    </table>
+    
+</div>
+
+<div class="page-break"></div>
+
+<div class="content-page">
+    <h1>6. Database Design</h1>
+    
+    <h2>6.1 Database Schema Overview</h2>
+    
+    <p>
+        The Smart Task Planner uses a relational database design with two main tables: goals and tasks. These 
+        tables are connected through a one-to-many relationship, where one goal can have multiple tasks. This 
+        design enables automatic progress tracking and ensures data integrity through foreign key constraints.
+    </p>
+    
+    <h2>6.2 Goals Table Design</h2>
+    
+    <h3>6.2.1 Goals Table Structure</h3>
+    <p>
+        The goals table stores comprehensive information about each goal the user wants to achieve. The table 
+        design balances simplicity with functionality, including only essential fields that support the application's 
+        features.
+    </p>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Column Name</th>
+                <th>Data Type</th>
+                <th>Constraints</th>
+                <th>Purpose</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>id</strong></td>
+                <td>TEXT</td>
+                <td>PRIMARY KEY</td>
+                <td>Unique identifier for each goal using UUID format (e.g., "a1b2c3d4-...")</td>
+            </tr>
+            <tr>
+                <td><strong>title</strong></td>
+                <td>TEXT</td>
+                <td>NOT NULL</td>
+                <td>Goal name/title that appears in lists and dashboard</td>
+            </tr>
+            <tr>
+                <td><strong>description</strong></td>
+                <td>TEXT</td>
+                <td>Optional</td>
+                <td>Detailed explanation of the goal's purpose and requirements</td>
+            </tr>
+            <tr>
+                <td><strong>category</strong></td>
+                <td>TEXT</td>
+                <td>NOT NULL</td>
+                <td>Classification like "health", "work", "personal" for organization</td>
+            </tr>
+            <tr>
+                <td><strong>priority</strong></td>
+                <td>TEXT</td>
+                <td>NOT NULL</td>
+                <td>Importance level: "high", "medium", or "low"</td>
+            </tr>
+            <tr>
+                <td><strong>due_date</strong></td>
+                <td>TEXT</td>
+                <td>Optional</td>
+                <td>Target completion date in ISO format (YYYY-MM-DD)</td>
+            </tr>
+            <tr>
+                <td><strong>progress</strong></td>
+                <td>REAL</td>
+                <td>DEFAULT 0</td>
+                <td>Completion percentage (0-100), automatically calculated</td>
+            </tr>
+            <tr>
+                <td><strong>status</strong></td>
+                <td>TEXT</td>
+                <td>DEFAULT 'active'</td>
+                <td>Current state: "active", "completed", or "paused"</td>
+            </tr>
+            <tr>
+                <td><strong>ai_recommendations</strong></td>
+                <td>TEXT</td>
+                <td>Optional</td>
+                <td>JSON array of AI-generated suggestions stored as text</td>
+            </tr>
+            <tr>
+                <td><strong>created_at</strong></td>
+                <td>TEXT</td>
+                <td>DEFAULT CURRENT_TIMESTAMP</td>
+                <td>Timestamp when goal was created for tracking</td>
+            </tr>
+            <tr>
+                <td><strong>updated_at</strong></td>
+                <td>TEXT</td>
+                <td>DEFAULT CURRENT_TIMESTAMP</td>
+                <td>Timestamp of last modification for change tracking</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <h3>6.2.2 Progress Field - The Automatic Calculator</h3>
+    <p>
+        The progress field is special because it's not directly editable by users. Instead, it's automatically 
+        calculated and updated by the backend whenever tasks associated with the goal are created, completed, 
+        uncompleted, or deleted. This automation eliminates manual tracking errors and ensures the progress 
+        percentage always accurately reflects reality.
+    </p>
+    
+    <h3>6.2.3 AI Recommendations Storage</h3>
+    <p>
+        The ai_recommendations field stores a JSON array as text because SQLite doesn't have a native JSON data 
+        type. When saving recommendations, the backend converts a Python list into a JSON string. When reading, 
+        it parses the JSON string back into a list. This allows storing multiple recommendation strings in a 
+        single database field.
+    </p>
+    
+    <h2>6.3 Tasks Table Design</h2>
+    
+    <h3>6.3.1 Tasks Table Structure</h3>
+    <p>
+        The tasks table stores actionable items that contribute to goal completion. Each task must be associated 
+        with exactly one goal through the goal_id foreign key, creating the foundation for automatic progress 
+        tracking.
+    </p>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Column Name</th>
+                <th>Data Type</th>
+                <th>Constraints</th>
+                <th>Purpose</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>id</strong></td>
+                <td>TEXT</td>
+                <td>PRIMARY KEY</td>
+                <td>Unique identifier for each task using UUID format</td>
+            </tr>
+            <tr>
+                <td><strong>goal_id</strong></td>
+                <td>TEXT</td>
+                <td>FOREIGN KEY, NOT NULL</td>
+                <td>References goals.id - links task to its parent goal</td>
+            </tr>
+            <tr>
+                <td><strong>title</strong></td>
+                <td>TEXT</td>
+                <td>NOT NULL</td>
+                <td>Task name/description that appears in task list</td>
+            </tr>
+            <tr>
+                <td><strong>description</strong></td>
+                <td>TEXT</td>
+                <td>Optional</td>
+                <td>Detailed information about how to complete the task</td>
+            </tr>
+            <tr>
+                <td><strong>priority</strong></td>
+                <td>TEXT</td>
+                <td>NOT NULL</td>
+                <td>Importance level: "high", "medium", or "low"</td>
+            </tr>
+            <tr>
+                <td><strong>due_date</strong></td>
+                <td>TEXT</td>
+                <td>Optional</td>
+                <td>Task deadline in ISO format (YYYY-MM-DD)</td>
+            </tr>
+            <tr>
+                <td><strong>status</strong></td>
+                <td>TEXT</td>
+                <td>DEFAULT 'todo'</td>
+                <td>Current state: "todo" or "completed" - controls checkbox</td>
+            </tr>
+            <tr>
+                <td><strong>category</strong></td>
+                <td>TEXT</td>
+                <td>Optional</td>
+                <td>Task classification for filtering and organization</td>
+            </tr>
+            <tr>
+                <td><strong>ai_suggestions</strong></td>
+                <td>TEXT</td>
+                <td>Optional</td>
+                <td>JSON array of AI-generated task optimization tips</td>
+            </tr>
+            <tr>
+                <td><strong>created_at</strong></td>
+                <td>TEXT</td>
+                <td>DEFAULT CURRENT_TIMESTAMP</td>
+                <td>Timestamp when task was created</td>
+            </tr>
+            <tr>
+                <td><strong>updated_at</strong></td>
+                <td>TEXT</td>
+                <td>DEFAULT CURRENT_TIMESTAMP</td>
+                <td>Timestamp of last modification (especially status changes)</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <h3>6.3.2 The Critical goal_id Foreign Key</h3>
+    <p>
+        The goal_id field is the most important column in the tasks table. It creates a relationship between the 
+        tasks table and the goals table. Every task must have a valid goal_id that matches an existing id in the 
+        goals table. This relationship enables the following crucial features:
+    </p>
+    
+    <ul>
+        <li><strong>Automatic Progress Calculation:</strong> The backend can query "find all tasks where goal_id 
+        equals X" to count total and completed tasks for progress percentage</li>
+        <li><strong>Cascade Deletion:</strong> When a goal is deleted, all its associated tasks are automatically 
+        removed, preventing orphaned tasks</li>
+        <li><strong>Data Integrity:</strong> Cannot create a task with an invalid goal_id, ensuring every task 
+        belongs to an actual goal</li>
+        <li><strong>Efficient Queries:</strong> Can quickly find all tasks for a specific goal without searching 
+        the entire tasks table</li>
+    </ul>
+    
+    <h3>6.3.3 Status Field - Checkbox Controller</h3>
+    <p>
+        The status field has only two valid values: "todo" (task not completed) and "completed" (task finished). 
+        This field directly controls the checkbox UI element. When status is "todo", the checkbox appears unchecked. 
+        When status is "completed", the checkbox shows checked. Updating this field triggers the automatic progress 
+        recalculation for the associated goal.
+    </p>
+    
+    <h2>6.4 Database Relationships</h2>
+    
+    <h3>6.4.1 One-to-Many Relationship</h3>
+    <p>
+        Goals and tasks have a one-to-many relationship, meaning:
+    </p>
+    <ul>
+        <li>One goal can have zero, one, or many tasks</li>
+        <li>Each task belongs to exactly one goal (cannot be shared between goals)</li>
+        <li>Deleting a goal deletes all its tasks (CASCADE DELETE)</li>
+        <li>A goal can exist without tasks (progress would be 0%)</li>
+        <li>A task cannot exist without a goal (foreign key constraint prevents this)</li>
+    </ul>
+    
+    <h3>6.4.2 Referential Integrity</h3>
+    <p>
+        The database enforces referential integrity through foreign key constraints. This means:
+    </p>
+    <ul>
+        <li>Cannot create a task with goal_id that doesn't exist in goals table</li>
+        <li>Cannot delete a goal and leave its tasks orphaned (CASCADE DELETE removes them)</li>
+        <li>Cannot update goal_id to an invalid value</li>
+        <li>Database automatically rejects operations that would violate these rules</li>
+    </ul>
+    
+    <h2>6.5 Query Examples</h2>
+    
+    <h3>6.5.1 Progress Calculation Query</h3>
+    <p>
+        To calculate progress for a goal, the backend executes two database queries. The first query counts the 
+        total number of tasks associated with the goal by selecting count of all rows where goal_id matches the 
+        target goal. The second query counts only the completed tasks by adding a condition where status equals 
+        "completed". The progress percentage is then calculated by dividing completed count by total count and 
+        multiplying by 100.
+    </p>
+    
+    <h3>6.5.2 Fetching Goal with Tasks</h3>
+    <p>
+        To display a goal with all its tasks, the backend first queries the goals table to get the goal information. 
+        Then it queries the tasks table filtering by the goal's ID. This returns an array of all tasks belonging 
+        to that goal. The frontend receives both the goal object and its associated tasks array, allowing it to 
+        render complete information.
+    </p>
+    
+    <h3>6.5.3 Cascade Delete Implementation</h3>
+    <p>
+        When a goal is deleted, the foreign key constraint with CASCADE DELETE automatically removes all related 
+        tasks. The backend only needs to execute one delete statement on the goals table. The database automatically 
+        finds all tasks with matching goal_id and deletes them. This ensures data consistency without requiring 
+        additional delete statements.
+    </p>
+    
+    <h2>6.6 Database File Management</h2>
+    
+    <h3>6.6.1 SQLite File Storage</h3>
+    <p>
+        All data is stored in a single file named smart_planner.db located in the backend directory. This file 
+        contains both tables, all indexes, and the database schema. SQLite writes changes directly to this file, 
+        providing persistence without requiring a separate database server. The file can be backed up by simply 
+        copying it, making data backup extremely simple.
+    </p>
+    
+    <h3>6.6.2 Database Initialization</h3>
+    <p>
+        When the backend starts, it checks if smart_planner.db exists. If not, it creates the file and executes 
+        the table creation statements to set up the schema. If the file exists, it connects to it and uses the 
+        existing tables and data. This makes deployment easy - just start the backend and the database sets itself up.
+    </p>
+    
+    <div class="success-box">
+        <strong>Database Design Benefits:</strong> This simple two-table design provides all necessary functionality 
+        while remaining easy to understand and maintain. The foreign key relationship enables automatic progress 
+        tracking, cascade deletion prevents data inconsistencies, and SQLite's simplicity eliminates complex 
+        database configuration.
+    </div>
+</div>
+
+<div class="page-footer">
+    Smart Task Planner Documentation • October 2025 • Pages 13-18
+</div>
+
+</body>
+</html>

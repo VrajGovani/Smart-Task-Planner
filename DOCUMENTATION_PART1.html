@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Task Planner - Documentation Part 1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+        }
+        
+        /* Print-friendly styles */
+        @media print {
+            body { margin: 0; }
+            .page-break { page-break-after: always; }
+            .no-print { display: none; }
+        }
+        
+        /* Cover Page */
+        .cover-page {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .cover-page h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .cover-page .subtitle {
+            font-size: 1.5em;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        
+        .tech-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.9em;
+            backdrop-filter: blur(10px);
+        }
+        
+        .author-info {
+            margin-top: 60px;
+            font-size: 1.2em;
+        }
+        
+        /* Table of Contents */
+        .toc-page {
+            padding: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .toc-page h2 {
+            font-size: 2.5em;
+            color: #667eea;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .toc-list {
+            list-style: none;
+        }
+        
+        .toc-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 1.1em;
+        }
+        
+        .toc-item .section-number {
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .toc-item .page-number {
+            float: right;
+            color: #999;
+        }
+        
+        /* Content Pages */
+        .content-page {
+            padding: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .content-page h1 {
+            font-size: 2.5em;
+            color: #667eea;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .content-page h2 {
+            font-size: 2em;
+            color: #764ba2;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+        
+        .content-page h3 {
+            font-size: 1.5em;
+            color: #555;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .content-page h4 {
+            font-size: 1.2em;
+            color: #666;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .content-page p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .content-page ul, .content-page ol {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+        
+        .content-page li {
+            margin-bottom: 8px;
+        }
+        
+        /* Code Blocks */
+        pre {
+            background: #f5f7fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            overflow-x: auto;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+        
+        code {
+            background: #f5f7fa;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+        
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        tr:hover {
+            background: #f9f9f9;
+        }
+        
+        /* Highlight Boxes */
+        .info-box {
+            background: #e7f3ff;
+            border-left: 5px solid #2196F3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .success-box {
+            background: #e8f5e9;
+            border-left: 5px solid #4caf50;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .warning-box {
+            background: #fff3e0;
+            border-left: 5px solid #ff9800;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        /* Feature Cards */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .feature-card {
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+        
+        .feature-card h3 {
+            color: #667eea;
+            margin-top: 0;
+        }
+        
+        /* Screenshot Placeholder */
+        .screenshot-placeholder {
+            background: #f0f0f0;
+            border: 2px dashed #ccc;
+            padding: 60px;
+            text-align: center;
+            color: #999;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        /* Footer */
+        .page-footer {
+            text-align: center;
+            padding: 20px;
+            color: #999;
+            font-size: 0.9em;
+            margin-top: 40px;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+
+<!-- COVER PAGE -->
+<div class="cover-page">
+    <h1>🎯 Smart Task Planner</h1>
+    <div class="subtitle">Full-Stack Web Application Documentation</div>
+    <div class="subtitle">AI-Powered Goal & Task Management System</div>
+ 
+    
+    <div class="author-info" style="margin-top: 80px; background: rgba(255,255,255,0.1); padding: 30px; border-radius: 15px; backdrop-filter: blur(10px);">
+        <p style="font-size: 1.5em; margin-bottom: 15px;"><strong>👨‍💻 Submitted By</strong></p>
+        <p style="font-size: 1.3em;"><strong>Name:</strong> Vraj Govani</p>
+        <p style="font-size: 1.3em;"><strong>Registration No:</strong> 22BCT0016</p>
+        <p style="font-size: 1.3em; margin-top: 20px;"><strong>🏢 Company:</strong> Unthinkable</p>
+        <p style="font-size: 1em; margin-top: 25px; opacity: 0.9;"><strong>Documentation Date:</strong> October 2025</p>
+    </div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- TABLE OF CONTENTS -->
+
+<div class="page-break"></div>
+
+<!-- SECTION 1: PROJECT OVERVIEW -->
+<div class="content-page">
+    <h1>1. Project Overview</h1>
+    
+    <h2>1.1 Introduction</h2>
+    <p>
+        The <strong>Smart Task Planner</strong> is a comprehensive full-stack web application designed to help users 
+        manage their goals and tasks efficiently. Built with modern technologies, it combines powerful backend APIs, 
+        an intuitive frontend interface, and intelligent AI-powered recommendations to create a seamless task 
+        management experience.
+    </p>
+    
+    <div class="info-box">
+        <strong>🎯 Project Mission:</strong> To provide users with an intelligent, automated, and user-friendly 
+        platform for tracking goals, managing tasks, and achieving personal and professional objectives through 
+        data-driven insights and AI recommendations.
+    </div>
+    
+    <h2>1.2 Problem Statement</h2>
+    <p>
+        Many individuals and teams struggle with:
+    </p>
+    <ul>
+        <li><strong>Goal Tracking:</strong> Difficulty in monitoring progress toward long-term objectives</li>
+        <li><strong>Task Organization:</strong> Scattered tasks without clear connections to larger goals</li>
+        <li><strong>Progress Visibility:</strong> Manual calculation of completion percentages is time-consuming</li>
+        <li><strong>Context Switching:</strong> Need for different strategies for different goal types (health, work, personal)</li>
+        <li><strong>Motivation:</strong> Lack of intelligent insights to guide task completion</li>
+    </ul>
+    
+    <h2>1.3 Solution Overview</h2>
+    <p>
+        Smart Task Planner addresses these challenges through:
+    </p>
+    
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h3>🤖 AI-Powered Recommendations</h3>
+            <p>Context-aware AI engine that detects goal types and provides specialized recommendations for running, 
+            fitness, work, and personal goals.</p>
+        </div>
+        
+        <div class="feature-card">
+            <h3>📊 Automatic Progress Tracking</h3>
+            <p>Progress percentages calculate automatically when tasks are completed—no manual updates required.</p>
+        </div>
+        
+        <div class="feature-card">
+            <h3>🔗 Goal-Task Linking</h3>
+            <p>Tasks can be explicitly linked to goals through a dropdown selector, creating clear hierarchical 
+            relationships.</p>
+        </div>
+        
+        <div class="feature-card">
+            <h3>⚡ Real-Time Updates</h3>
+            <p>Frontend and backend communicate seamlessly with RESTful APIs, ensuring data stays synchronized 
+            across the application.</p>
+        </div>
+        
+        <div class="feature-card">
+            <h3>💾 Persistent Storage</h3>
+            <p>SQLite database with proper relationships ensures data integrity and supports complex queries.</p>
+        </div>
+        
+        <div class="feature-card">
+            <h3>🎨 Modern UI</h3>
+            <p>Material-UI components provide a responsive, attractive interface with intuitive task completion via 
+            checkboxes.</p>
+        </div>
+    </div>
+    
+    <h2>1.4 Key Features</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Feature</th>
+                <th>Description</th>
+                <th>Technology</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Goal Management</strong></td>
+                <td>Create, read, update, delete goals with categories and priorities</td>
+                <td>FastAPI + SQLite</td>
+            </tr>
+            <tr>
+                <td><strong>Task Management</strong></td>
+                <td>Manage tasks with goal associations and completion tracking</td>
+                <td>React + TypeScript</td>
+            </tr>
+            <tr>
+                <td><strong>Progress Calculation</strong></td>
+                <td>Automatic percentage calculation based on completed tasks</td>
+                <td>Python + SQL</td>
+            </tr>
+            <tr>
+                <td><strong>AI Recommendations</strong></td>
+                <td>Context-specific guidance based on goal type detection</td>
+                <td>Custom AI Engine</td>
+            </tr>
+            <tr>
+                <td><strong>Real-Time Streaming</strong></td>
+                <td>Server-Sent Events for live AI analysis display</td>
+                <td>FastAPI SSE</td>
+            </tr>
+            <tr>
+                <td><strong>Checkbox Completion</strong></td>
+                <td>One-click task completion with visual feedback</td>
+                <td>Material-UI</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    
+    <div class="success-box">
+        <strong>✅ Development Status:</strong> Fully functional application with backend running on port 8002 
+        and frontend on port 3000. Database contains 3 goals and 5 tasks with working progress tracking.
+    </div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- SECTION 2: SYSTEM ARCHITECTURE -->
+<div class="content-page">
+    <h1>2. System Architecture</h1>
+    
+    <h2>2.1 High-Level Architecture</h2>
+    <p>
+        The Smart Task Planner follows a classic three-tier architecture with clear separation of concerns:
+    </p>
+    
+    <pre>
+┌─────────────────────────────────────────────────────────────┐
+│                    CLIENT LAYER                              │
+│  ┌─────────────────────────────────────────────────────┐   │
+│  │         React Frontend (Port 3000)                   │   │
+│  │  • Material-UI Components                            │   │
+│  │  • TypeScript Type Safety                            │   │
+│  │  • Custom Hooks (useGoals, useTasks)                │   │
+│  │  • Real-Time UI Updates                              │   │
+│  └─────────────────────────────────────────────────────┘   │
+└──────────────────────────┬──────────────────────────────────┘
+                           │
+                    HTTP REST API
+                (JSON Request/Response)
+                           │
+┌──────────────────────────▼──────────────────────────────────┐
+│                   APPLICATION LAYER                          │
+│  ┌─────────────────────────────────────────────────────┐   │
+│  │       FastAPI Backend (Port 8002)                    │   │
+│  │  • RESTful API Endpoints                             │   │
+│  │  • Pydantic Data Validation                          │   │
+│  │  • CORS Configuration                                │   │
+│  │  • AI Analysis Engine                                │   │
+│  │  • Progress Calculation Logic                        │   │
+│  └─────────────────────────────────────────────────────┘   │
+└──────────────────────────┬──────────────────────────────────┘
+                           │
+                      SQL Queries
+                           │
+┌──────────────────────────▼──────────────────────────────────┐
+│                     DATA LAYER                               │
+│  ┌─────────────────────────────────────────────────────┐   │
+│  │         SQLite Database (smart_planner.db)           │   │
+│  │  • Goals Table (11 columns)                          │   │
+│  │  • Tasks Table (11 columns)                          │   │
+│  │  • Foreign Key Relationships                         │   │
+│  │  • Persistent Storage                                │   │
+│  └─────────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────────┘
+    </pre>
+    
+    <h2>2.2 Component Interaction Flow</h2>
+    
+    <h3>Example: Creating a Goal</h3>
+    <pre>
+1. User fills goal form in React frontend
+         ↓
+2. Frontend validates input locally
+         ↓
+3. POST request sent to http://127.0.0.1:8002/api/goals
+         ↓
+4. FastAPI receives request and validates with Pydantic
+         ↓
+5. Backend generates UUID for new goal
+         ↓
+6. SQL INSERT executes on SQLite database
+         ↓
+7. Database returns success confirmation
+         ↓
+8. Backend sends JSON response with created goal
+         ↓
+9. Frontend receives response and updates UI
+         ↓
+10. New goal appears in goals list with 0% progress
+    </pre>
+    
+    <h3>Example: Completing a Task</h3>
+    <pre>
+1. User clicks task checkbox in Tasks page
+         ↓
+2. handleToggleTask() function triggers
+         ↓
+3. PUT request: /api/tasks/{id}?status=completed
+         ↓
+4. Backend updates task status in database
+         ↓
+5. Backend retrieves goal_id from task
+         ↓
+6. update_goal_progress(goal_id) function executes
+         ↓
+7. SQL query counts total and completed tasks
+         ↓
+8. Progress = (completed / total) × 100
+         ↓
+9. Goal progress updated in database
+         ↓
+10. Frontend refetches data and displays new progress
+    </pre>
+    
+    <h2>2.3 Data Flow Diagram</h2>
+    <pre>
+┌──────────────┐         ┌──────────────┐         ┌──────────────┐
+│   Frontend   │◄────────│   FastAPI    │◄────────│   SQLite     │
+│   (React)    │────────►│   Backend    │────────►│   Database   │
+└──────────────┘         └──────────────┘         └──────────────┘
+      │                        │                         │
+      │ HTTP Requests          │ SQL Queries             │
+      │ (JSON)                 │ (CRUD Operations)       │
+      │                        │                         │
+      ▼                        ▼                         ▼
+• Create Goal            • Validate Data          • Store Goals
+• Add Task               • Generate UUIDs         • Store Tasks
+• Toggle Status          • Calculate Progress     • Maintain Relationships
+• View Progress          • AI Analysis            • Execute Queries
+• Get AI Tips            • Stream Responses       • Return Results
+    </pre>
+    
+    <div class="warning-box">
+        <strong>⚠️ Important:</strong> The backend must be running on port 8002 before starting the frontend, 
+        otherwise API calls will fail with CORS errors.
+    </div>
+    
+    
+</div>
+
+<div class="page-footer">
+    Smart Task Planner Documentation • October 2025 • Page 1-6
+</div>
+
+</body>
+</html>
